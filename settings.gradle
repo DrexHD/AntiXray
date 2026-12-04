@@ -15,10 +15,10 @@ pluginManagement {
 }
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT" apply false
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT" apply false
     id("org.gradle.toolchains.foojay-resolver-convention") version "0.7.0" apply false
 }
 
 include("common")
 include("fabric")
-include("neoforge")
+//include("neoforge")

@@ -25,9 +25,9 @@ import java.util.concurrent.Executor;
 public abstract class ServerLevelMixin extends Level implements ILevel {
     protected ServerLevelMixin(
         WritableLevelData writableLevelData, ResourceKey<Level> resourceKey, RegistryAccess registryAccess,
-        Holder<DimensionType> holder, boolean bl, boolean bl2, long l, int i
+        Holder<DimensionType> holder, boolean bl, int i
     ) {
-        super(writableLevelData, resourceKey, registryAccess, holder, bl, bl2, l, i);
+        super(writableLevelData, resourceKey, registryAccess, holder, bl, i);
     }
 
     @Inject(
@@ -36,8 +36,8 @@ public abstract class ServerLevelMixin extends Level implements ILevel {
     )
     public void onInit(
         MinecraftServer minecraftServer, Executor executor, LevelStorageSource.LevelStorageAccess levelStorageAccess,
-        ServerLevelData serverLevelData, ResourceKey resourceKey, LevelStem levelStem, boolean bl, long l, List list,
-        boolean bl2, CallbackInfo ci
+        ServerLevelData serverLevelData, ResourceKey resourceKey, LevelStem levelStem, List list,
+        boolean bl, CallbackInfo ci
     ) {
         initValues();
     }

@@ -1,10 +1,10 @@
 package me.drex.antixray.fabric.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import me.drex.antixray.fabric.mixin.debug.PalettedContainerAccessor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -24,10 +24,10 @@ public class DebugCommand {
                 .then(
                     Commands.literal("place-blockstates")
                         .then(
-                            Commands.argument("blockstate-count", IntegerArgumentType.integer(1))
+                            Commands.argument("blockstate-count", IntegerArgument.integer(1))
                                 .executes(context -> {
                                     CommandSourceStack source = context.getSource();
-                                    int blockStateCount = IntegerArgumentType.getInteger(context, "blockstate-count");
+                                    int blockStateCount = IntegerArgument.getInteger(context, "blockstate-count");
                                     ServerLevel level = source.getLevel();
                                     Vec3 position = source.getPosition();
                                     BlockPos blockPos = BlockPos.containing(position);

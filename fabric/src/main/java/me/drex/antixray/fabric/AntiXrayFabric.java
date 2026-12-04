@@ -2,13 +2,14 @@ package me.drex.antixray.fabric;
 
 import me.drex.antixray.common.AntiXray;
 import me.drex.antixray.common.util.Platform;
-import me.lucko.fabric.api.permissions.v0.Permissions;
+import net.minecraft.resources.Identifier;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.nio.file.Path;
 
 public class AntiXrayFabric extends AntiXray {
+    private static final Identifier BYPASS_PERMISSION = Identifier.fromNamespaceAndPath("antixray", "bypass");
 
     public AntiXrayFabric() {
         super(Platform.FABRIC);
@@ -26,6 +27,6 @@ public class AntiXrayFabric extends AntiXray {
 
     @Override
     public boolean hasBypassPermission(ServerPlayer player) {
-        return Permissions.check(player, "antixray.bypass");
+        return player.checkPermission(BYPASS_PERMISSION, false);
     }
 }

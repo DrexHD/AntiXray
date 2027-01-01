@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.7] - 2027-01-01
+### Fixed
+- Crash when chunk sections are created outside of chunk construction
+
 ## [1.4.6] - 2024-08-16
 ### Fixed
 - Wrong argument

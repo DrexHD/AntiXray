@@ -36,6 +36,9 @@ public abstract class LevelChunkSectionMixin {
         // custom arguments
         ChunkAccess chunkAccess = Arguments.CHUNK_ACCESS.get();
         Integer chunkSectionIndex = Arguments.CHUNK_SECTION_INDEX.get();
+        if (chunkAccess == null || chunkSectionIndex == null) {
+            return original.call(idMap, defaultValue, strategy);
+        }
 
         Level level = Util.getLevel(chunkAccess.levelHeightAccessor);
         ChunkPacketBlockController controller = Util.getBlockController(level);
